@@ -127,6 +127,15 @@ textarea {
   background: linear-gradient(180deg, color-mix(in srgb, var(--gg-bg2) 75%, transparent), transparent);
   border-bottom: 1px solid var(--gg-line);
 }
+/* Home-screen app: iOS draws its status bar over the top of the page
+   (black-translucent). The inset reserves room for it on notched iPhones, but a
+   home-button iPhone such as the SE can report 0, which put the clock and
+   battery on top of the wordmark. 20px is their status bar's height. */
+@media (display-mode: standalone) {
+  .marquee {
+    padding-top: calc(max(env(safe-area-inset-top), 20px) + 12px);
+  }
+}
 .marquee::after {
   content: "";
   position: absolute;
