@@ -127,13 +127,19 @@ textarea {
   background: linear-gradient(180deg, color-mix(in srgb, var(--gg-bg2) 75%, transparent), transparent);
   border-bottom: 1px solid var(--gg-line);
 }
-/* Home-screen app: iOS draws its status bar over the top of the page
-   (black-translucent). The inset reserves room for it on notched iPhones, but a
-   home-button iPhone such as the SE can report 0, which put the clock and
-   battery on top of the wordmark. 20px is their status bar's height. */
+/* Home-screen app on iOS 27.2: iOS draws a frosted blur across the top of the
+   page that reaches about 20px below the status bar, so the header sat inside it
+   and looked out of focus (WebKit bug 301994; Safari tabs are unaffected). Until
+   Apple fixes it, the header starts below a plain band: the status bar's room
+   (at least 20px, a home-button iPhone's bar, in case iOS reports no inset) plus
+   24px for the blur's overhang. Remove once the bug is fixed. The
+   -webkit-touch-callout check limits this to iOS, leaving Android's installed
+   app alone. */
 @media (display-mode: standalone) {
-  .marquee {
-    padding-top: calc(max(env(safe-area-inset-top), 20px) + 12px);
+  @supports (-webkit-touch-callout: none) {
+    .marquee {
+      padding-top: calc(max(env(safe-area-inset-top), 20px) + 24px + 12px);
+    }
   }
 }
 .marquee::after {
